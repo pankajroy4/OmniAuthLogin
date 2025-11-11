@@ -1,0 +1,50 @@
+<div class="bg-gray-800 p-8 rounded-2xl shadow-lg w-full max-w-sm">
+  <div class="flex items-center mb-6 space-x-2">
+    <span class="text-2xl">📝</span>
+    <h1 class="text-2xl font-semibold">OmniAuthApp</h1>
+  </div>
+
+  <h2 class="text-gray-300 mb-4 text-sm">Create a new account</h2>
+
+  <%= form_for(resource, as: resource_name, url: user_registration_path) do |f| %>
+    <div class="space-y-3">
+      <% if resource.respond_to?(:name) %>
+        <%= f.text_field :name, autofocus: true, placeholder: "Full Name", class: "bg-gray-700 p-2 rounded w-full text-sm text-gray-100" %>
+      <% end %>
+
+      <%= f.text_field :login, placeholder: "Email or Mobile no.", class: "bg-gray-700 p-2 rounded w-full text-sm text-gray-100" %>
+      <%= f.password_field :password, placeholder: "Password (min. 6 chars)", class: "bg-gray-700 p-2 rounded w-full text-sm text-gray-100" %>
+      <%= f.password_field :password_confirmation, placeholder: "Confirm Password", class: "bg-gray-700 p-2 rounded w-full text-sm text-gray-100" %>
+
+      <%= f.submit "Sign up", class: "bg-indigo-600 hover:bg-indigo-500 cursor-pointer w-full py-2 rounded text-white font-medium" %>
+    </div>
+  <% end %>
+
+  <div class="my-6 flex items-center justify-center">
+    <span class="h-px w-1/4 bg-gray-700"></span>
+    <span class="text-gray-500 text-sm px-2">or</span>
+    <span class="h-px w-1/4 bg-gray-700"></span>
+  </div>
+
+  <div class="space-y-3">
+    <%= button_to user_google_oauth2_omniauth_authorize_path, class: "w-full", form_class: "w-full", data: { turbo: false } do %>
+      <div class="flex items-center justify-center space-x-2 bg-white hover:bg-gray-100 cursor-pointer text-gray-800 py-2 rounded transition w-full">
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5 h-5" alt="Google logo">
+        <span class="text-sm font-medium">Continue with Google</span>
+      </div>
+    <% end %>
+
+    <%= button_to user_github_omniauth_authorize_path, class: "w-full", form_class: "w-full", data: { turbo: false } do %>
+      <div class="flex items-center justify-center space-x-2 bg-gray-700 hover:bg-gray-600 cursor-pointer text-white py-2 rounded transition w-full">
+        <img src="https://www.svgrepo.com/show/512317/github-142.svg" class="w-5 h-5 invert" alt="GitHub logo">
+        <span class="text-sm font-medium">Continue with GitHub</span>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mt-6 text-center text-sm text-gray-400">
+    <p>Already have an account?
+      <%= link_to "Log in", new_user_session_path, class: "text-indigo-400 hover:text-indigo-300" %>
+    </p>
+  </div>
+</div>

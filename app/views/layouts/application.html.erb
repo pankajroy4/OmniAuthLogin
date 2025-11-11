@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Omni Auth Login" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <style>
+      @keyframes appear-then-fade {
+        0%,
+        100% {
+          opacity: 0
+        }
+        5%,
+        60% {
+          opacity: 1
+        }
+      }
+      .flash_message {
+       animation: appear-then-fade 4s both;
+      }
+    </style>
+    
+  </head>
+
+  <body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col">
+    <div class="fixed top-4 inset-x-0 flex justify-center z-50">
+      <div class="flash" id="flash">
+        <%= render "layouts/flash" %>
+      </div>
+    </div>
+
+    <main class="flex-1 flex items-center justify-center px-4">
+      <%= yield %>
+    </main>
+
+    <footer class="py-4 text-center text-sm text-gray-500 border-t border-gray-800">
+      © <%= Time.current.year %> OmniAuthLogin
+    </footer>
+  </body>
+</html>

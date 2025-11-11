@@ -1,0 +1,24 @@
+# ==================
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  username: <%= Rails.application.credentials.dig(:database, :username) || "postgres" %>
+  password: <%= Rails.application.credentials.dig(:database, :password) || "postgres" %>
+  host: <%= Rails.application.credentials.dig(:database, :host) || "db" %>
+  # host: <%= Rails.application.credentials.dig(:database, :host) || "localhost" %>
+
+development:
+  <<: *default
+  database: <%= Rails.application.credentials.dig(:database, :development) || "omni_auth_login_development" %>
+
+test:
+  <<: *default
+  database: <%= Rails.application.credentials.dig(:database, :test) || "omni_auth_login_test" %>
+
+production:
+  <<: *default
+  database: <%= Rails.application.credentials.dig(:database, :production) || "omni_auth_login_production" %>
+  username: <%= Rails.application.credentials.dig(:database, :username) || "pankajroy" %>
+  password: <%= Rails.application.credentials.dig(:database, :pg_password) %>
+  host: <%= Rails.application.credentials.dig(:database, :host) %>

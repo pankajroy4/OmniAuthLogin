@@ -1,0 +1,41 @@
+<% if resource.errors.any? %>
+  <div class="fixed top-4 inset-x-0 flex justify-center z-50">
+    <div class="flash" id="flash">
+      <div class="flash_message text-white px-6 py-3 rounded-lg shadow-lg bg-red-600" data-controller ='removals', data-action="animationend->removals#remove" >
+          <%= resource.errors.full_messages.to_sentence %>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<div class="bg-gray-800 p-8 rounded-2xl shadow-lg w-full max-w-sm mx-auto">
+  <div class="flex items-center mb-6 space-x-2">
+    <span class="text-2xl">🛠️</span>
+    <h1 class="text-2xl font-semibold">Edit Account</h1>
+  </div>
+
+  <h2 class="text-gray-300 mb-4 text-sm">Update your account details</h2>
+
+  <%= form_for(resource, as: resource_name, url: user_registration_path, html: { method: :put }) do |f| %>
+    <div class="space-y-3">
+      <% if resource.respond_to?(:name) %>
+        <%= f.text_field :name, autofocus: true, placeholder: "Full Name", class: "bg-gray-700 p-2 rounded w-full text-sm text-gray-100" %>
+      <% end %>
+
+      <%= f.text_field :email, placeholder: "Email", class: "bg-gray-700 p-2 rounded w-full text-sm text-gray-100" %>
+      <%= f.text_field :mobile_number, placeholder: "Mobile Number", class: "bg-gray-700 p-2 rounded w-full text-sm text-gray-100" %>
+
+      <%= f.password_field :password, placeholder: "New Password (leave blank to keep current)", class: "bg-gray-700 p-2 rounded w-full text-sm text-gray-100" %>
+      <%= f.password_field :password_confirmation, placeholder: "Confirm New Password", class: "bg-gray-700 p-2 rounded w-full text-sm text-gray-100" %>
+      <%= f.password_field :current_password, placeholder: "Current Password", class: "bg-gray-700 p-2 rounded w-full text-sm text-gray-100" %>
+
+      <%= f.submit "Save Changes", class: "bg-indigo-600 hover:bg-indigo-500 cursor-pointer w-full py-2 rounded text-white font-medium" %>
+    </div>
+  <% end %>
+
+  <div class=" text-center">
+    <%= link_to "Delete my account", user_registration_path, data: { 'turbo-method': :delete, turbo_confirm: "Are you sure?"}, class: "mt-3 w-full text-sm inline-flex items-center justify-center bg-red-600 hover:bg-red-500 text-white font-medium rounded py-2 transition" %>
+
+    <%= link_to "Back", :back %>
+  </div>
+</div>
