@@ -70,5 +70,5 @@ gem 'omniauth-google-oauth2'
 gem 'omniauth-github'
 gem 'tailwindcss-rails'
 gem 'dotenv-rails'
-gem 'pry', '~> 0.14.1'
+gem 'pry', '~> 0.15.2'
 gem "foreman"
